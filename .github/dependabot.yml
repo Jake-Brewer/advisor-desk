@@ -8,3 +8,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Open a request only when a new release falls outside the allowed range.
+    versioning-strategy: increase-if-necessary
+    ignore:
+      # mcp 2 breaks the server; upgrade on purpose, not automatically.
+      - dependency-name: mcp
+        update-types: ["version-update:semver-major"]

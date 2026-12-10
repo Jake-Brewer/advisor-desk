@@ -57,6 +57,22 @@ def salesforce(monkeypatch):
     return sent
 
 
+def test_a_rotated_refresh_token_is_saved_for_next_time(monkeypatch, tmp_path):
+    sent = []
+
+    def post(url, data, **kw):
+        sent.append(data["refresh_token"])
+        return Reply({"access_token": "t", "instance_url": "https://org.example", "refresh_token": f"r{len(sent)}"})
+
+    monkeypatch.setattr(backends.httpx, "post", post)
+    backends.SalesforceCRM()._login()
+    backends.SalesforceCRM()._login()
+    assert sent == ["r", "r1"]
+    saved = tmp_path / "salesforce.json"
+    assert json.loads(saved.read_text())["refresh_token"] == "r2"
+    assert saved.stat().st_mode & 0o777 == 0o600
+
+
 def test_a_quote_in_a_name_cannot_change_the_query(salesforce):
     desk.find_client("x' OR Name != '")
     assert "x\\' OR Name != \\'" in salesforce[0]

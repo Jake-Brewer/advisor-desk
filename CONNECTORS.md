@@ -13,6 +13,8 @@ Status: tested offline against fakes. Not yet run against a live Salesforce or S
    - Enable OAuth. Callback URL: `http://localhost:1717/callback`
    - Scopes: *Manage user data via APIs (api)* and *Perform requests at any time (refresh_token)*.
    - Require PKCE: **on**. Require secret for Web Server Flow and for Refresh Token Flow: **off**.
+   - A new org may also force **refresh token rotation** and expire a token left idle for 30 days. The
+     connector saves each new token; after a long break, run step 4 again.
 3. Open the app's OAuth settings and copy the **Consumer Key** (an id, not a secret). Wait a few minutes.
 4. `python3 connect/salesforce_login.py CONSUMER_KEY --login-url https://YOURDOMAIN.develop.my.salesforce.com`
 5. `python3 connect/salesforce_seed.py` adds the two practice households.
@@ -23,7 +25,8 @@ admin, so the token itself could write. In production the sign-in is a user whos
 
 ## Snowflake (30-day trial, no card, about 15 minutes)
 
-1. Sign up at <https://signup.snowflake.com>.
+1. Sign up at <https://signup.snowflake.com> on the **AI Data Cloud** tab. The developer (CoCo) trial
+   can ask for a card.
 2. Find your account identifier in the account menu, bottom left. Write it as `ORGNAME-ACCOUNTNAME`.
 3. `python3 connect/snowflake_setup.py ORGNAME-ACCOUNTNAME` makes a key pair and prints SQL.
 4. Paste the SQL into a Snowflake worksheet and run all of it.

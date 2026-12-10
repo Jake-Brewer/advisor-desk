@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 import time
 from pathlib import Path
 
@@ -20,8 +21,22 @@ API = "v62.0"
 SF_ID = re.compile(r"^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$")
 
 
+def config_path(name: str) -> Path:
+    return Path(os.environ.get("ADVISOR_CONFIG_DIR") or Path.home() / ".config" / "advisor-desk") / f"{name}.json"
+
+
+def save_config(name: str, values: dict) -> None:
+    """Replace the file in one step, readable by its owner only."""
+    path = config_path(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")  # mkstemp creates it mode 600
+    with os.fdopen(handle, "w") as out:
+        json.dump(values, out)
+    os.replace(temp, path)
+
+
 def config(name: str) -> dict:
-    path = Path(os.environ.get("ADVISOR_CONFIG_DIR") or Path.home() / ".config" / "advisor-desk") / f"{name}.json"
+    path = config_path(name)
     if not path.exists():
         raise RuntimeError(f"{name} is not connected yet. See CONNECTORS.md.")
     return json.loads(path.read_text())
@@ -58,7 +73,11 @@ class SalesforceCRM:
         r = httpx.post(f"{c['login_url']}/services/oauth2/token", timeout=30, data={
             "grant_type": "refresh_token", "client_id": c["client_id"], "refresh_token": c["refresh_token"]})
         r.raise_for_status()
-        self.token, self.base = r.json()["access_token"], r.json()["instance_url"]
+        reply = r.json()
+        # With token rotation each refresh token works once, so keep the new one or the next sign-in fails.
+        if reply.get("refresh_token"):
+            save_config("salesforce", {**c, "refresh_token": reply["refresh_token"]})
+        self.token, self.base = reply["access_token"], reply["instance_url"]
 
     def query(self, soql: str) -> list[dict]:
         for attempt in (1, 2):

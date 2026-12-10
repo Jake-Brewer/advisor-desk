@@ -1,0 +1,6 @@
+[ { "id": "C001", "name": "Dana Sample", "ssn": "000-12-3456", "account_number": "900011112222",
+    "risk": "moderate", "goals": "Retire at 62 in 2031; fund a grandchild's college",
+    "last_meeting": "2026-06-14: worried about market swings", "target_pct": { "stocks": 60, "bonds": 35, "cash": 5 } },
+  { "id": "C002", "name": "Lee Example", "ssn": "000-65-4321", "account_number": "900033334444",
+    "risk": "conservative", "goals": "Income in retirement; keep two years of cash",
+    "last_meeting": "2026-09-02: selling a rental property next year", "target_pct": { "stocks": 40, "bonds": 45, "cash": 15 } } ]

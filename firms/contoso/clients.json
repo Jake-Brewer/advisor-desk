@@ -1,0 +1,3 @@
+[ { "id": "K001", "name": "Dana Sample", "ssn": "000-11-2222", "account_number": "700055556666",
+    "risk": "aggressive", "goals": "Grow a business sale of 2025 for 20 years",
+    "last_meeting": "2026-08-20: asked about private markets", "target_pct": { "stocks": 80, "bonds": 15, "cash": 5 } } ]

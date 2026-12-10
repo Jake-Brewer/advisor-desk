@@ -1,0 +1,14 @@
+{
+  "name": "advisor-lab",
+  "owner": {
+    "name": "Practice lab"
+  },
+  "plugins": [
+    {
+      "name": "advisor-desk",
+      "source": "./plugins/advisor-desk",
+      "description": "Meeting prep and client notes for financial advisors (made-up data)"
+    }
+  ],
+  "description": "Practice marketplace for one made-up advisor plugin"
+}

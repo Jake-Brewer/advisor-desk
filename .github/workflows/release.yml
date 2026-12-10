@@ -1,0 +1,49 @@
+name: Release
+
+# Push a tag such as v0.2.0. Each firm gets its own package, and only if the version passes that firm's checks.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      skip_firm_gates: true
+
+  create:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tag matches the plugin version
+        run: test "v$(jq -r .version plugins/advisor-desk/.claude-plugin/plugin.json)" = "$GITHUB_REF_NAME"
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  ship:
+    needs: create
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false # one firm's failure must not hold back another
+      matrix:
+        firm: [northwind, contoso]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python gate.py ${{ matrix.firm }}
+      - run: python bundle.py ${{ matrix.firm }} dist/advisor-desk-${{ matrix.firm }}-$GITHUB_REF_NAME.zip
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

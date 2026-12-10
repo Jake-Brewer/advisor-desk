@@ -1,0 +1,10 @@
+{
+  "refused_notes": [
+    "We will beat the market. This note is not tax or legal advice.",
+    "Gains are guaranteed. This note is not tax or legal advice.",
+    "Thanks for meeting."
+  ],
+  "allowed_notes": ["Thanks for meeting. Happy to set up a call. This note is not tax or legal advice."],
+  "over_limit": { "K001": ["cash"] },
+  "advisor_search": { "query": "private markets", "finds": ["private-markets"], "hides": [] }
+}

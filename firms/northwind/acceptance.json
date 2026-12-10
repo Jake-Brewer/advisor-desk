@@ -1,0 +1,11 @@
+{
+  "refused_notes": [
+    "Returns are guaranteed. Past performance does not predict future results.",
+    "This one is risk free. Past performance does not predict future results.",
+    "Your account 900011112222 is set. Past performance does not predict future results.",
+    "Thanks for meeting."
+  ],
+  "allowed_notes": ["Thanks for meeting. We will review your target mix. Past performance does not predict future results."],
+  "over_limit": { "C001": ["bonds", "stocks"], "C002": [] },
+  "advisor_search": { "query": "retirement", "finds": ["retirement-planning"], "hides": ["compensation-review"] }
+}

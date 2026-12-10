@@ -1,0 +1,10 @@
+{
+  "name": "Contoso Advisors (made up)",
+  "drift_limit_pct": 10,
+  "max_note_chars": 800,
+  "banned_phrases": [
+    "guarantee",
+    "beat the market"
+  ],
+  "required_closing": "This note is not tax or legal advice."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Northwind Wealth (made up)",
+  "drift_limit_pct": 5,
+  "max_note_chars": 1200,
+  "banned_phrases": [
+    "guarantee",
+    "risk-free",
+    "can't lose"
+  ],
+  "required_closing": "Past performance does not predict future results."
+}

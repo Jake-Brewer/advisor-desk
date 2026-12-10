@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+markers = ["firm: one firm's acceptance checks; a release runs these per firm, in its own job"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E402"]  # scripts add the server folder to sys.path before importing from it

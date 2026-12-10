@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_advisor-desk_desk__save_note",
+        "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.py\" || exit 2" }]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [{ "type": "command", "command": "[ -z \"${ADVISOR_LOCKDOWN:-}\" ] || python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/lockdown.py\" || exit 2" }]
+      }
+    ]
+  }
+}

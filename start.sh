@@ -24,7 +24,7 @@ export ADVISOR_FIRM_DIR="$PWD/firms/$firm" ADVISOR_SCOPES="$scopes"
 # file, shell or web tools, and a hook that denies every other tool, including your connectors.
 export ADVISOR_LOCKDOWN=1
 # Behave the same on any machine: none of the user's own settings, notes or cloud connectors.
-export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 ENABLE_CLAUDEAI_MCP_SERVERS=false
+export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 ENABLE_CLAUDEAI_MCP_SERVERS=false
 # Reads run without a prompt. save_note is left out, so a person is always asked.
 d=mcp__plugin_advisor-desk_desk__
 reads="${d}find_client,${d}get_client,${d}get_positions,${d}search_documents,${d}get_firm_rules"

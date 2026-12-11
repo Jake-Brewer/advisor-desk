@@ -1,13 +1,14 @@
 [
-  {"kind": "skill", "name": "meeting-prep", "tier": "low", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "skill", "name": "client-note", "tier": "high", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "agent", "name": "portfolio-analyst", "tier": "medium", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "agent", "name": "document-researcher", "tier": "medium", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "agent", "name": "compliance-reviewer", "tier": "low", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "tool", "name": "find_client", "tier": "low", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "tool", "name": "get_client", "tier": "medium", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "tool", "name": "get_positions", "tier": "medium", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "tool", "name": "search_documents", "tier": "medium", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "tool", "name": "get_firm_rules", "tier": "low", "owner": "jake", "version": "0.2.0", "approved": true},
-  {"kind": "tool", "name": "save_note", "tier": "high", "owner": "jake", "version": "0.2.0", "approved": true}
+  {"kind": "skill", "name": "meeting-prep", "tier": "low", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "skill", "name": "rebalance-review", "tier": "medium", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "skill", "name": "client-note", "tier": "high", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "agent", "name": "portfolio-analyst", "tier": "medium", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "agent", "name": "document-researcher", "tier": "medium", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "agent", "name": "compliance-reviewer", "tier": "low", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "tool", "name": "find_client", "tier": "low", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "tool", "name": "get_client", "tier": "medium", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "tool", "name": "get_positions", "tier": "medium", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "tool", "name": "search_documents", "tier": "medium", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "tool", "name": "get_firm_rules", "tier": "low", "owner": "jake", "version": "0.3.0", "approved": true},
+  {"kind": "tool", "name": "save_note", "tier": "high", "owner": "jake", "version": "0.3.0", "approved": true}
 ]

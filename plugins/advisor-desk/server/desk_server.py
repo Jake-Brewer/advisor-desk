@@ -62,7 +62,8 @@ def get_client(client_id: str) -> dict:
 
 @mcp.tool()
 def get_positions(client_id: str) -> dict:
-    """Holdings by asset class with drift from target, already calculated."""
+    """Holdings by asset class with drift and the amount to return to target, already calculated.
+    A negative to_target_amount means the asset class is above target."""
     require("warehouse:read", "get_positions")
     held = backends.warehouse().positions(lookup(backends.crm().key, client_id))
     total = sum(value for value, _ in held.values())
@@ -73,7 +74,8 @@ def get_positions(client_id: str) -> dict:
     for asset, (value, target) in held.items():
         actual = round(100 * value / total, 1)
         rows.append({"asset": asset, "actual_pct": actual, "target_pct": target,
-                     "drift_pct": round(actual - target, 1), "over_limit": abs(actual - target) > limit})
+                     "drift_pct": round(actual - target, 1), "over_limit": abs(actual - target) > limit,
+                     "to_target_amount": round(total * target / 100 - value)})
     policy.audit("server", "get_positions", "ok", client_id)
     return {"total_value": total, "drift_limit_pct": limit, "rows": rows}
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add the two made-up households to your own Developer Edition org, if they are not there.
+"""Add the two made-up households to your own Developer Edition org, or bring them up to date.
 
 This is the only script here that writes to Salesforce. The connector itself only reads.
 """
@@ -13,22 +13,26 @@ import backends
 
 HOUSEHOLDS = [
     {"Name": "Dana Sample Household", "AccountNumber": "C001",
-     "Description": "Made-up practice client. Goal: retire in 2031. Last meeting: asked about market risk."},
+     "Description": "Made-up practice client. Risk tolerance: moderate. Goal: retire at 62 in 2031; fund a "
+                    "grandchild's college. Last meeting 2026-06-14: worried about market swings."},
     {"Name": "Lee Example Household", "AccountNumber": "C002",
-     "Description": "Made-up practice client. Goal: college fund. Last meeting: new job."},
+     "Description": "Made-up practice client. Risk tolerance: conservative. Goal: income in retirement; keep "
+                    "two years of cash. Last meeting 2026-09-02: selling a rental property next year."},
 ]
 
 
 def main() -> None:
     crm = backends.SalesforceCRM()
     for house in HOUSEHOLDS:
-        if crm.query(f"SELECT Id FROM Account WHERE AccountNumber = '{house['AccountNumber']}'"):
-            print("already there:", house["Name"])
-            continue
-        r = httpx.post(f"{crm.base}/services/data/{backends.API}/sobjects/Account", json=house, timeout=30,
-                       headers={"Authorization": f"Bearer {crm.token}"})
+        found = crm.query(f"SELECT Id FROM Account WHERE AccountNumber = '{house['AccountNumber']}'")
+        url = f"{crm.base}/services/data/{backends.API}/sobjects/Account"
+        headers = {"Authorization": f"Bearer {crm.token}"}
+        if found:
+            r = httpx.patch(f"{url}/{found[0]['Id']}", json=house, timeout=30, headers=headers)
+        else:
+            r = httpx.post(url, json=house, timeout=30, headers=headers)
         r.raise_for_status()
-        print("added:", house["Name"])
+        print("updated:" if found else "added:", house["Name"])
 
 
 if __name__ == "__main__":

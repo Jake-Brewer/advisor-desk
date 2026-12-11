@@ -3,7 +3,8 @@
 Same tools, same hook, same skills. Only the place the data comes from changes. Both accounts are free,
 and the data you put in them is made up. Settings are saved in `~/.config/advisor-desk/`, never in the repo.
 
-Status: tested offline against fakes. Not yet run against a live Salesforce or Snowflake account.
+Status: run live on 2026-12-11 against a Developer Edition org and a Snowflake trial account. Not run
+against a production tenant.
 
 ## Salesforce (Developer Edition, about 20 minutes)
 

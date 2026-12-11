@@ -40,6 +40,11 @@ def test_drift_is_calculated_in_code():
     assert (stocks["actual_pct"], stocks["drift_pct"], stocks["over_limit"]) == (71.2, 11.2, True)
 
 
+def test_amounts_to_target_are_calculated_in_code():
+    rows = desk.get_positions("C001")["rows"]
+    assert {r["asset"]: r["to_target_amount"] for r in rows} == {"stocks": -112000, "bonds": 102000, "cash": 10000}
+
+
 def test_search_trims_by_role(monkeypatch):
     def names():
         return [r["document"] for r in desk.search_documents("retirement")["results"]]
